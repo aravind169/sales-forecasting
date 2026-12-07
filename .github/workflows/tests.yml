@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Run backtest and render charts
+        run: PYTHONPATH=src python -m forecasting.run
+
+      - name: Execute the notebook end to end
+        run: jupyter nbconvert --to notebook --execute --inplace notebooks/sales_forecasting.ipynb
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: forecast-results
+          path: |
+            images/
+            results/
+            notebooks/sales_forecasting.ipynb
