@@ -1,0 +1,5 @@
+model,mape_pct,mape_std,rmse,rmse_vs_baseline_pct
+Gradient boosting + weather,3.56,1.04,2195.12,-56.17
+ETS (Holt-Winters),5.38,1.4,3374.82,-32.62
+Gradient boosting,5.83,1.84,3547.56,-29.17
+Seasonal naive,7.66,2.42,5008.78,0.0
